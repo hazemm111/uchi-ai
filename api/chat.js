@@ -1,5 +1,5 @@
 const ALLOWED_IMAGE_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
-const MAX_IMAGE_CHARS = 11_000_000;
+const MAX_IMAGE_CHARS = 4_200_000;
 
 export default async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
@@ -23,7 +23,7 @@ export default async function handler(req, res) {
     ].join("\n") }];
 
     if (image) {
-      if (typeof image !== "string" || image.length > MAX_IMAGE_CHARS) return res.status(400).json({ error: "Изображение слишком большое. Максимальный размер файла — 8 МБ." });
+      if (typeof image !== "string" || image.length > MAX_IMAGE_CHARS) return res.status(400).json({ error: "Изображение слишком большое. Максимальный размер файла — 3 МБ." });
       const match = image.match(/^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/=]+)$/);
       if (!match || !ALLOWED_IMAGE_TYPES.has(match[1])) return res.status(400).json({ error: "Поддерживаются только изображения JPG, PNG и WebP." });
       content.push({ type: "input_image", image_url: image, detail: "high" });
